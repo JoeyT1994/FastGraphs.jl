@@ -1,8 +1,6 @@
 # FastGraphs.jl
 
-[![CI](https://github.com/JoeyT1994/FastGraphs.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/JoeyT1994/FastGraphs.jl/actions/workflows/CI.yml)
-
-Undirected graphs whose vertices can be named by anything. No dependencies. Lightning fast.
+Construcotrs and Algorithms for undirected graphs whose vertices can be named by anything. No dependencies. Lightning fast.
 
 ```julia
 using Pkg
@@ -28,7 +26,7 @@ center(h)                                   # ["b"]
 
 Against Graphs.jl 1.15, NamedGraphs.jl 0.14 and SimpleGraphs.jl 0.8 on a 40×40 grid, in
 microseconds (Julia 1.11, one laptop), with FastGraphs.jl's speedup in brackets. All but Graphs.jl
-are addressing their vertices by `(i, j)` name here; Graphs.jl uses integers.
+are addressing their vertices by `(i, j)` name here. Graphs.jl uses integers.
 
 | | Graphs.jl | NamedGraphs.jl | SimpleGraphs.jl | FastGraphs.jl |
 |---|---|---|---|---|
