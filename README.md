@@ -2,8 +2,7 @@
 
 [![CI](https://github.com/JoeyT1994/FastGraphs.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/JoeyT1994/FastGraphs.jl/actions/workflows/CI.yml)
 
-Undirected graphs whose vertices can be named by anything, with the algorithms tensor network
-codes need. No dependencies.
+Undirected graphs whose vertices can be named by anything. No dependencies. Lightning fast.
 
 ```julia
 using Pkg
@@ -27,24 +26,29 @@ center(h)                                   # ["b"]
 
 ## Timings
 
-Against Graphs.jl 1.15 on a 40×40 grid, in microseconds (Julia 1.11, one laptop). FastGraphs is
-addressing its vertices by `(i, j)` name here, and Graphs.jl by integer.
+Against Graphs.jl 1.15, NamedGraphs.jl 0.14 and SimpleGraphs.jl 0.8 on a 40×40 grid, in
+microseconds (Julia 1.11, one laptop), with FastGraphs.jl's speedup in brackets. All but Graphs.jl
+are addressing their vertices by `(i, j)` name here; Graphs.jl uses integers.
 
-| | Graphs.jl | FastGraphs |
-|---|---|---|
-| Shortest path, corner to corner | 228 | 14 |
-| Eccentricity of a vertex | 234 | 11 |
-| Steiner tree, 3 terminals | 802 | 86 |
-| Centre of a spanning tree | 370,000 | 25 |
-| Induced subgraph, 400 vertices | 67 | 22 |
-| Connected components | 28 | 17 |
-| Build the grid | 118 | 91 |
-| Copy | 35 | 42 |
-| `has_edge` on every edge | 22 | 85 |
+| | Graphs.jl | NamedGraphs.jl | SimpleGraphs.jl | FastGraphs.jl |
+|---|---|---|---|---|
+| Shortest path, corner to corner | 230 (16×) | 245 (18×) | 396 (30×) | 14 |
+| Eccentricity of a vertex | 234 (19×) | 285 (23×) | 458 (43×) | 12 |
+| Steiner tree, 3 terminals | 793 (9×) | 810 (9×) | – | 90 |
+| Centre of a spanning tree | 362,000 (14,300×) | 450,000 (17,800×) | 665,000 (27,700×) | 25 |
+| Induced subgraph, 400 vertices | 67 (3×) | 130 (6×) | 253 (11×) | 24 |
+| Connected components | 28 (1.6×) | 29 (1.7×) | 529 (33×) | 17 |
+| Build the grid | 104 (1.2×) | 155 (1.8×) | 8,440 (96×) | 87 |
+| Copy | 32 (0.8×) | 255 (6×) | 1,610 (37×) | 41 |
+| `has_edge` on every edge | 22 (0.6×) | 144 (4×) | 44 (1.1×) | 37 |
+| `neighbors` of every vertex | 0.7 (0.15×) | 58 (12×) | 188 (40×) | 4.7 |
 
-The algorithms are faster because they are written for unweighted, undirected graphs only. A
-single lookup by name costs a hash of the name, so Graphs.jl wins when a loop does nothing but
-look up integer vertices.
+SimpleGraphs.jl is timed with its cache of earlier results switched off.
+
+The algorithms are faster because they are written for unweighted, undirected graphs only.
+Looking a vertex up by name costs an array read when the names are integers or tuples of
+integers, as on a lattice, and a hash of the name otherwise. Graphs.jl skips even that, so it
+wins when a loop does nothing but look up integer vertices.
 
 ## What is in it
 
@@ -61,10 +65,11 @@ look up integer vertices.
 
 Graphs are undirected, unweighted and without self-loops.
 
-A lookup by name costs a hash. Loops that need every nanosecond can work with positions
-instead, through `vertex_index(g, v)` and `neighbor_indices(g, i)`.
+A lookup by name costs a hash. Every algorithm in the package avoids it by working on vertex
+positions internally, and your own hot loops can do the same with `vertex_index(g, v)` and
+`neighbor_indices(g, i)`.
 
 A type that wraps a `Graph` gets all of the queries by subtyping `AbstractGraph` and defining
 `FastGraphs.graph(x)`.
 
-Coming from Graphs.jl or NamedGraphs.jl? See [the table of names](docs/migrating.md).
+Written mostly by Claude, with a bit of human guidance.
