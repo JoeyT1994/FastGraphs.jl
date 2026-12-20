@@ -1,6 +1,6 @@
 # FastGraphs.jl
 
-Construcotrs and Algorithms for undirected graphs whose vertices can be named by anything. No dependencies. Lightning fast.
+Constructors and Algorithms for undirected graphs whose vertices can be named by anything. No dependencies. Lightning fast.
 
 ```julia
 using Pkg
