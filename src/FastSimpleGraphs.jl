@@ -1,5 +1,5 @@
 """
-    FastGraphs
+    FastSimpleGraphs
 
 Undirected simple graphs with arbitrarily named vertices, and the algorithms tensor network
 codes need on them. No dependencies.
@@ -7,7 +7,7 @@ codes need on them. No dependencies.
 A [`Graph`](@ref) stores its vertex names once, in a vector, and does all of its work on
 sorted integer adjacency lists. Names are only touched at the boundary of each call.
 """
-module FastGraphs
+module FastSimpleGraphs
 
 export AbstractGraph, AbstractEdge, Graph, Edge, graph,
     # queries

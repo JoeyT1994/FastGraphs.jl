@@ -1,16 +1,16 @@
-# FastGraphs.jl
+# FastSimpleGraphs.jl
 
 Constructors and Algorithms for undirected graphs whose vertices can be named by anything. No dependencies. Lightning fast.
 
 ```julia
 using Pkg
-Pkg.add("FastGraphs")
+Pkg.add("FastSimpleGraphs")
 ```
 
 ## Usage
 
 ```julia
-using FastGraphs
+using FastSimpleGraphs
 
 g = grid((4, 4))                            # vertices are (i, j) tuples
 add_edge!(g, (1, 1) => (2, 2))
@@ -25,10 +25,10 @@ center(h)                                   # ["b"]
 ## Timings
 
 Against Graphs.jl 1.15, NamedGraphs.jl 0.14 and SimpleGraphs.jl 0.8 on a 40×40 grid, in
-microseconds (Julia 1.11, one laptop), with FastGraphs.jl's speedup in brackets. All but Graphs.jl
+microseconds (Julia 1.11, one laptop), with FastSimpleGraphs.jl's speedup in brackets. All but Graphs.jl
 are addressing their vertices by `(i, j)` name here. Graphs.jl uses integers.
 
-| | Graphs.jl | NamedGraphs.jl | SimpleGraphs.jl | FastGraphs.jl |
+| | Graphs.jl | NamedGraphs.jl | SimpleGraphs.jl | FastSimpleGraphs.jl |
 |---|---|---|---|---|
 | Shortest path, corner to corner | 230 (16×) | 245 (18×) | 396 (30×) | 14 |
 | Eccentricity of a vertex | 234 (19×) | 285 (23×) | 458 (43×) | 12 |
@@ -68,6 +68,6 @@ positions internally, and your own hot loops can do the same with `vertex_index(
 `neighbor_indices(g, i)`.
 
 A type that wraps a `Graph` gets all of the queries by subtyping `AbstractGraph` and defining
-`FastGraphs.graph(x)`.
+`FastSimpleGraphs.graph(x)`.
 
 Written mostly by Claude, with a bit of human guidance.

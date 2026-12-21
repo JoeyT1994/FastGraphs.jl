@@ -1,4 +1,4 @@
-using FastGraphs
+using FastSimpleGraphs
 using Random
 using Test
 
@@ -44,12 +44,12 @@ end
 struct Wrapped{V} <: AbstractGraph{V}
     inner::Graph{V}
 end
-FastGraphs.graph(w::Wrapped) = w.inner
+FastSimpleGraphs.graph(w::Wrapped) = w.inner
 
 petersen() = Graph(1:10, [[i => mod1(i + 1, 5) for i in 1:5]; [i => i + 5 for i in 1:5]; [i + 5 => mod1(i + 2, 5) + 5 for i in 1:5]])
 complete(n) = Graph(1:n, [i => j for i in 1:n for j in (i + 1):n])
 
-@testset "FastGraphs" begin
+@testset "FastSimpleGraphs" begin
     @testset "Edge" begin
         e = Edge("a" => "b")
         @test e isa Edge{String}
@@ -170,7 +170,7 @@ complete(n) = Graph(1:n, [i => j for i in 1:n for j in (i + 1):n])
     @testset "dense name lookup" begin
         # the array lookup must agree with the dictionary after any sequence of changes
         function consistent(g)
-            all(FastGraphs._code(g, v) == g.codes[v] == i for (i, v) in enumerate(vertices(g))) || return false
+            all(FastSimpleGraphs._code(g, v) == g.codes[v] == i for (i, v) in enumerate(vertices(g))) || return false
             d = g.dense
             d.active || return true
             return count(!=(0), d.table) == nvertices(g) && all(vertices(g)[c] isa vertextype(g) for c in d.table if c != 0)
@@ -408,13 +408,13 @@ complete(n) = Graph(1:n, [i => j for i in 1:n for j in (i + 1):n])
         for g in [others; bipartite]
             endpoints = [(vertex_index(g, src(e)), vertex_index(g, dst(e))) for e in edges(g)]
             k = maxdegree(g) + 1
-            for table in (FastGraphs._color_misra_gries(endpoints, nvertices(g), k), FastGraphs._color_exhaustively(endpoints, nvertices(g), k))
-                colors = [FastGraphs._edge_color(table, u, v, k) for (u, v) in endpoints]
+            for table in (FastSimpleGraphs._color_misra_gries(endpoints, nvertices(g), k), FastSimpleGraphs._color_exhaustively(endpoints, nvertices(g), k))
+                colors = [FastSimpleGraphs._edge_color(table, u, v, k) for (u, v) in endpoints]
                 @test all(>(0), colors)
                 @test all(allunique(colors[i] for i in eachindex(endpoints) if w in endpoints[i]) for w in 1:nvertices(g))
             end
         end
-        @test isnothing(FastGraphs._color_exhaustively([(1, 2), (2, 3), (1, 3)], 3, 2))
+        @test isnothing(FastSimpleGraphs._color_exhaustively([(1, 2), (2, 3), (1, 3)], 3, 2))
         # a hub too large for a dense colour table
         star = Graph(1:5000, [1 => i for i in 2:5000])
         @test length(edge_coloring(star)) == 4999

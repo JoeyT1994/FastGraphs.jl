@@ -1,4 +1,4 @@
-name = "FastGraphs"
+name = "FastSimpleGraphs"
 uuid = "215f2378-4d19-4e2a-bce6-c2ea2078da4b"
 authors = ["JoeyT1994 <jtindall@flatironinstitute.org>", "and contributors"]
 version = "0.1.0"
