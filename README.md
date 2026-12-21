@@ -1,6 +1,13 @@
 # FastSimpleGraphs.jl
 
-Constructors and Algorithms for undirected graphs whose vertices can be named by anything. No dependencies. Lightning fast.
+[![Coverage](https://codecov.io/gh/JoeyT1994/FastSimpleGraphs.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/JoeyT1994/FastSimpleGraphs.jl)
+
+FastSimpleGraphs.jl provides algorithms for simple, undirected graphs with arbitrary
+vertex labels. It has no package dependencies.
+
+FastSimpleGraphs.jl and [SimpleGraphs.jl](https://github.com/scheinerman/SimpleGraphs.jl)
+are independent packages. Here, *simple* means that the graph has no self-loops or
+parallel edges.
 
 ```julia
 using Pkg
