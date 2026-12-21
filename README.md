@@ -1,6 +1,6 @@
 # FastSimpleGraphs.jl
 
-[![Coverage](https://codecov.io/gh/JoeyT1994/FastSimpleGraphs.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/JoeyT1994/FastSimpleGraphs.jl)
+[![Line coverage](https://raw.githubusercontent.com/JoeyT1994/FastSimpleGraphs.jl/coverage/coverage.svg)](https://github.com/JoeyT1994/FastSimpleGraphs.jl/actions/workflows/CI.yml)
 
 FastSimpleGraphs.jl provides algorithms for simple, undirected graphs with arbitrary
 vertex labels. It has no package dependencies.
