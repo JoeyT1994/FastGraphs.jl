@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="20" role="img" aria-label="coverage: 98.4%">
+  <title>Line coverage: 98.4% (1334 of 1356 lines)</title>
+  <rect width="116" height="20" rx="3" fill="#555"/>
+  <rect x="65" width="51" height="20" rx="3" fill="#4c1"/>
+  <path fill="#4c1" d="M65 0h3v20h-3z"/>
+  <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="32.5" y="14">coverage</text>
+    <text x="90.5" y="14">98.4%</text>
+  </g>
+</svg>
